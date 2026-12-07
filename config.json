@@ -1,0 +1,12 @@
+{
+  "$comment": "Managed automatically when syncing with upstream. Do not edit by hand.",
+  "schema_version": 1,
+  "onboarding_type": "copied",
+  "action_type": "node",
+  "upstream": {
+    "repository": "mr-smithers-excellent/docker-build-push",
+    "synced_tag": "v7.1",
+    "synced_commit": "3714eb54de0c1b0f96899c36190090b21cd44a6e",
+    "archived": false
+  }
+}
