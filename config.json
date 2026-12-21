@@ -5,8 +5,13 @@
   "action_type": "node",
   "upstream": {
     "repository": "mr-smithers-excellent/docker-build-push",
-    "synced_tag": "v7.1",
-    "synced_commit": "3714eb54de0c1b0f96899c36190090b21cd44a6e",
+    "synced_tag": "v7.2.2",
+    "synced_commit": "9c684bbed07acbb4df716513e45a5986759b7d67",
     "archived": false
+  },
+  "build": {
+    "package_manager": "npm@11.19.1",
+    "node_version": "24",
+    "script": "build"
   }
 }
