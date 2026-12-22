@@ -11,8 +11,6 @@ jobs:
     permissions:
       contents: read  # for actions/checkout to fetch code
     name: Unit Tests
-    permissions:
-      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Harden the runner (Audit all outbound calls)

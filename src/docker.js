@@ -141,13 +141,6 @@ const login = (username, password, registry) => {
   if (isEcr(registry)) {
     const region = getRegion(registry);
     core.info(`Logging into ECR region ${region}...`);
-<<<<<<< 368db37e8b602c47c9531d601e744dbcbdc08cb1
-    const ecrPassword = cp.execFileSync('aws', ['ecr', 'get-login-password', '--region', region]);
-    cp.execFileSync('docker', ['login', '--username', 'AWS', '--password-stdin', registry], { input: ecrPassword });
-  } else if (username && password) {
-    core.info(`Logging into Docker registry ${registry}...`);
-    cp.execFileSync('docker', ['login', '-u', username, '--password-stdin', registry], { input: password });
-=======
     const ecrPassword = cp.execFileSync('aws', ['ecr', 'get-login-password', `--region=${region}`]);
     docker(['login', '--username=AWS', '--password-stdin', positional(registry, 'registry')], { input: ecrPassword });
   } else if (username && password) {
@@ -155,7 +148,6 @@ const login = (username, password, registry) => {
     docker(['login', `--username=${username}`, '--password-stdin', positional(registry, 'registry')], {
       input: password
     });
->>>>>>> 845f0e2c8a48a113d1107a288d77908560730790
   } else {
     core.setFailed('Must supply Docker registry credentials to push image!');
   }

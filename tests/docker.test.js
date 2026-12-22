@@ -219,11 +219,6 @@ describe('Create Docker image tags', () => {
 const withOptions = options => expect.objectContaining(options);
 
 describe('Docker build, login & push commands', () => {
-<<<<<<< 368db37e8b602c47c9531d601e744dbcbdc08cb1
-  cp.execSync = jest.fn();
-  cp.execFileSync = jest.fn();
-  fs.existsSync = jest.fn();
-=======
   // Spies (not reassignment) so afterAll restores the real functions for other test files.
   jest.spyOn(cp, 'execSync').mockImplementation(() => {});
   jest.spyOn(cp, 'execFileSync').mockImplementation(() => {});
@@ -233,7 +228,6 @@ describe('Docker build, login & push commands', () => {
   afterEach(() => {
     expect(cp.execSync).not.toHaveBeenCalled();
   });
->>>>>>> 845f0e2c8a48a113d1107a288d77908560730790
 
   afterEach(() => {
     cp.execSync.mockReset();
@@ -473,17 +467,11 @@ describe('Docker build, login & push commands', () => {
 
       docker.login(username, password, registry);
 
-<<<<<<< 368db37e8b602c47c9531d601e744dbcbdc08cb1
-      expect(cp.execFileSync).toHaveBeenCalledWith('docker', ['login', '-u', username, '--password-stdin', registry], {
-        input: password
-      });
-=======
       expect(cp.execFileSync).toHaveBeenCalledWith(
         'docker',
         ['login', `--username=${username}`, '--password-stdin', registry],
         withOptions({ input: password })
       );
->>>>>>> 845f0e2c8a48a113d1107a288d77908560730790
     });
 
     test('ECR login', () => {
@@ -492,21 +480,11 @@ describe('Docker build, login & push commands', () => {
 
       docker.login(username, password, registry);
 
-<<<<<<< 368db37e8b602c47c9531d601e744dbcbdc08cb1
-      expect(cp.execFileSync).toHaveBeenCalledWith('aws', ['ecr', 'get-login-password', '--region', 'us-east-1']);
-      expect(cp.execFileSync).toHaveBeenCalledWith(
-        'docker',
-        ['login', '--username', 'AWS', '--password-stdin', registry],
-        {
-          input: undefined
-        }
-=======
       expect(cp.execFileSync).toHaveBeenCalledWith('aws', ['ecr', 'get-login-password', '--region=us-east-1']);
       expect(cp.execFileSync).toHaveBeenCalledWith(
         'docker',
         ['login', '--username=AWS', '--password-stdin', registry],
         withOptions({ input: 'ecr-token' })
->>>>>>> 845f0e2c8a48a113d1107a288d77908560730790
       );
     });
 
@@ -517,21 +495,11 @@ describe('Docker build, login & push commands', () => {
 
       docker.login(username, password, registry);
 
-<<<<<<< 368db37e8b602c47c9531d601e744dbcbdc08cb1
-      expect(cp.execFileSync).toHaveBeenCalledWith('aws', ['ecr', 'get-login-password', '--region', 'us-east-1']);
-      expect(cp.execFileSync).toHaveBeenCalledWith(
-        'docker',
-        ['login', '--username', 'AWS', '--password-stdin', registry],
-        {
-          input: undefined
-        }
-=======
       expect(cp.execFileSync).toHaveBeenCalledWith('aws', ['ecr', 'get-login-password', '--region=us-east-1']);
       expect(cp.execFileSync).toHaveBeenCalledWith(
         'docker',
         ['login', '--username=AWS', '--password-stdin', registry],
         withOptions({ input: 'ecr-token' })
->>>>>>> 845f0e2c8a48a113d1107a288d77908560730790
       );
     });
 
