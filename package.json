@@ -6,7 +6,7 @@
   "main": "src/index.js",
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --platform=node --outfile=dist/index.js --format=cjs --conditions=import",
+    "build": "rm -rf dist && esbuild src/main.js --bundle --platform=node --outfile=dist/index.js --format=cjs --conditions=import && echo '{\"type\": \"commonjs\"}' > dist/package.json",
     "lint": "eslint 'src/**.js' 'tests/**.js' --fix",
     "test": "eslint 'src/**.js' 'tests/**.js' && NODE_OPTIONS=--experimental-vm-modules jest --coverage",
     "test:watch": "npm run test -- --watchAll"
