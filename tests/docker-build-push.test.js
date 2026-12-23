@@ -89,7 +89,7 @@ afterAll(() => {
 describe('Create & push Docker image to GitHub Registry', () => {
   test('Override GitHub organization', async () => {
     inputs.image = 'repo-name/image-name';
-    inputs.registry = 'docker.pkg.github.com';
+    inputs.registry = 'ghcr.io';
     inputs.githubOrg = 'override-org';
     imageFullName = `${inputs.registry}/${inputs.githubOrg}/${inputs.image}`;
     const tagOverrides = ['staging-123'];
@@ -128,7 +128,7 @@ describe('Create & push Docker image to GitHub Registry', () => {
 
   test('Converts owner name MockUser to lowercase mockuser', async () => {
     inputs.image = `${mockRepoName}/image-name`;
-    inputs.registry = 'docker.pkg.github.com';
+    inputs.registry = 'ghcr.io';
     inputs.tags = 'latest';
     const mockOrg = `MockUser`;
     process.env.GITHUB_REPOSITORY = `${mockOrg}/${mockRepoName}`;

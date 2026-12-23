@@ -11,7 +11,7 @@ Builds a Docker image and pushes it to the private registry of your choosing.
 - Google Artifact Registry (GAR)
 - AWS Elastic Container Registry (ECR)
 - Azure Container Registry (ACR)
-- GitHub Docker Registry
+- GitHub Container Registry (ghcr.io)
 - JFrog Artifactory
 
 ## Features
@@ -19,7 +19,6 @@ Builds a Docker image and pushes it to the private registry of your choosing.
 - [Auto-tagging with GitOps](#auto-tagging-with-gitops)
 - [BuildKit support](#buildkit-support)
 - [Multi-platform builds](#multi-platform-builds)
-
 
 ## Basic usage
 
@@ -176,14 +175,10 @@ with:
 
 ### GitHub Container Registry
 
-- GitHub recently [migrated their container registry](https://docs.github.com/en/packages/guides/migrating-to-github-container-registry-for-docker-images) from docker.pkg.github.com to ghcr.io
 - It is assumed you'll be pushing the image to a repo inside your GitHub organization, unless you set `githubOrg`
-- If using ghcr.io, provide the image name in `ghcr.io/OWNER/IMAGE_NAME` format
-- If using docker.pkg.github.com, provide the image name in `docker.pkg.github.com/OWNER/REPOSITORY/IMAGE_NAME` format
+- Images are pushed as `ghcr.io/OWNER/IMAGE_NAME`
 - Provide either the `${{ github.actor }}` or an alternate username for Docker login (with associated token below)
 - Pass the default GitHub Actions token or custom secret with [proper push permissions](https://docs.github.com/en/packages/guides/pushing-and-pulling-docker-images#authenticating-to-github-container-registry)
-
-#### New ghcr.io
 
 ```yaml
 uses: step-security/docker-build-push@v7
@@ -195,16 +190,13 @@ with:
   password: ${{ secrets.GHCR_TOKEN }}
 ```
 
-#### Legacy docker.pkg.github.com
+#### Legacy docker.pkg.github.com (deprecated)
 
-```yaml
-uses: step-security/docker-build-push@v7
-with:
-  image: github-repo/image-name
-  registry: docker.pkg.github.com
-  username: ${{ github.actor }}
-  password: ${{ secrets.GITHUB_TOKEN }}
-```
+`docker.pkg.github.com` is deprecated by GitHub, is no longer tested by this action, and support will be removed in v8. Please [migrate to ghcr.io](https://docs.github.com/en/packages/working-with-a-github-packages-registry/migrating-to-the-container-registry-from-the-docker-registry).
+
+- **Symptom:** login succeeds, but `docker push` fails with `unexpected status from HEAD request to https://docker.pkg.github.com/v2/.../blobs/sha256:...: 401 Unauthorized`
+- **Cause:** the registry is incompatible with Docker's containerd image store, which is the default from Docker 29 and on `ubuntu-latest` runners (Ubuntu 26.04) since November 2026
+- **Stopgaps until you migrate:** run the job on `ubuntu-24.04`, or disable the containerd image store by setting `"features": { "containerd-snapshotter": false }` in `/etc/docker/daemon.json` and restarting Docker
 
 ### JFrog Artifactory
 

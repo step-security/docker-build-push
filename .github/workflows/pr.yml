@@ -5,6 +5,8 @@ on: [ pull_request ]
 permissions: {}
 
 jobs:
+  # Runs on every PR, Dependabot's included, so the required "Unit Tests"
+  # check always comes from a real run. No secrets are used.
   run-tests:
     permissions:
       contents: read  # for actions/checkout to fetch code
@@ -24,7 +26,7 @@ jobs:
           node-version: 24
 
       - name: Build
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Run unit tests
         run: npm run test

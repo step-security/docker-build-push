@@ -1,6 +1,7 @@
 {
-  "name": "docker-build-push-action",
-  "version": "7.1.0",
+  "name": "@step-security/docker-build-push-action",
+  "private": true,
+  "version": "7.2.2",
   "description": "Docker Build & Push Action",
   "main": "src/index.js",
   "type": "module",
@@ -23,6 +24,7 @@
     "Docker Hub"
   ],
   "author": "step-security",
+  "publisher": "step-security",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/step-security/docker-build-push/issues"
@@ -30,24 +32,28 @@
   "homepage": "https://github.com/step-security/docker-build-push#readme",
   "dependencies": {
     "@actions/core": "^3.0.1",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "dayjs": "^1.11.23"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
     "@jest/globals": "^30.5.0",
     "esbuild": "^0.28.2",
-    "eslint": "^10.10.0",
+    "eslint": "^10.16.0",
     "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-prettier": "^5.5.6",
-    "globals": "^17.12.0",
-    "jest": "^30.5.1",
+    "eslint-plugin-prettier": "^5.5.7",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2",
     "mockdate": "^3.0.5",
-    "prettier": "^3.9.6"
+    "prettier": "^3.10.2"
   },
   "jest": {
     "transform": {}
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
   }
 }
