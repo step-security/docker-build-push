@@ -36,3 +36,10 @@ jobs:
           npm run build
           git add dist/
           git diff --staged --exit-code || (echo "❌ dist/ is not up-to-date. Please run 'npm run build' and commit the changes." && exit 1)
+
+      # Unit tests import from src/, so run the bundle to catch load-time crashes.
+      - name: Check dist runs
+        run: |
+          output=$(node dist/index.js 2>&1) || true
+          echo "$output"
+          grep -q 'Input required and not supplied: image' <<< "$output"
