@@ -1,0 +1,19 @@
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+effectiveUntil = 2027-03-23
+reason = "Dev-only dependency pulled in by Jest 30; no version in the allowed range fixes it."
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+effectiveUntil = 2027-03-23
+reason = "Dev-only dependency pulled in by Jest 30; no version in the allowed range fixes it."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+effectiveUntil = 2027-03-23
+reason = "Dev-only dependency pulled in by Jest 30; no version in the allowed range fixes it."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+effectiveUntil = 2027-03-23
+reason = "Dev-only dependency pulled in by Jest 30; no version in the allowed range fixes it."
